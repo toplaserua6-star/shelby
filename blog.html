@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#eebd2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221d10",
+                        "warm-cream": "#F8F5F0",
+                        "chocolate": "#3d3428",
+                        "gold-accent": "#c5a059"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-display {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-warm-cream text-chocolate font-display antialiased">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 w-full bg-warm-cream/90 backdrop-blur-md border-b border-gold-accent/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="text-primary">
+                    <span class="material-symbols-outlined text-3xl">pets</span>
+                </div>
+                <h2 class="font-serif text-2xl font-bold tracking-tight text-chocolate uppercase">Shelby</h2>
+            </a>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-medium hover:text-gold-accent transition-colors"
+                    href="index.html#services">Послуги</a>
+                <a class="text-sm font-medium hover:text-gold-accent transition-colors" href="index.html#about">Про
+                    салон</a>
+                <a class="text-sm font-medium hover:text-gold-accent transition-colors"
+                    href="index.html#gallery">Галерея</a>
+                <a class="text-sm font-medium text-gold-accent border-b border-gold-accent/30" href="blog.html">Блог</a>
+                <a class="text-sm font-medium hover:text-gold-accent transition-colors"
+                    href="index.html#contact">Контакти</a>
+            </nav>
+            <div class="flex items-center gap-6">
+                <!-- City Selector -->
+                <div class="relative group hidden sm:block">
+                    <button id="citySelectorBtn"
+                        class="flex items-center gap-2 text-sm font-semibold text-chocolate bg-primary/10 hover:bg-primary/20 px-4 py-2 rounded-full transition-all border border-primary/20">
+                        <span class="material-symbols-outlined text-primary text-base">location_on</span>
+                        <span id="currentCity">Київ</span>
+                        <span
+                            class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
+                    </button>
+                    <div id="cityDropdown"
+                        class="absolute right-0 mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-[100]">
+                        <div class="bg-white rounded-xl shadow-2xl border border-primary/10 overflow-hidden">
+                            <div
+                                class="px-3 py-2 text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-primary/5">
+                                Оберіть місто</div>
+                            <div class="max-h-[350px] overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-primary/20">
+                                <button onclick="selectCity('Київ')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Київ</span>
+                                </button>
+                                <button onclick="selectCity('Харків')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Харків</span>
+                                </button>
+                                <button onclick="selectCity('Одеса')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Одеса</span>
+                                </button>
+                                <button onclick="selectCity('Дніпро')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Дніпро</span>
+                                </button>
+                                <button onclick="selectCity('Донецьк')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Донецьк</span>
+                                </button>
+                                <button onclick="selectCity('Запоріжжя')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Запоріжжя</span>
+                                </button>
+                                <button onclick="selectCity('Львів')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Львів</span>
+                                </button>
+                                <button onclick="selectCity('Кривий Ріг')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Кривий Ріг</span>
+                                </button>
+                                <button onclick="selectCity('Миколаїв')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Миколаїв</span>
+                                </button>
+                                <button onclick="selectCity('Маріуполь')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Маріуполь</span>
+                                </button>
+                                <button onclick="selectCity('Луганськ')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Луганськ</span>
+                                </button>
+                                <button onclick="selectCity('Вінниця')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Вінниця</span>
+                                </button>
+                                <button onclick="selectCity('Севастополь')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Севастополь</span>
+                                </button>
+                                <button onclick="selectCity('Сімферополь')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Сімферополь</span>
+                                </button>
+                                <button onclick="selectCity('Херсон')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Херсон</span>
+                                </button>
+                                <button onclick="selectCity('Полтава')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Полтава</span>
+                                </button>
+                                <button onclick="selectCity('Чернігів')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Чернігів</span>
+                                </button>
+                                <button onclick="selectCity('Черкаси')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Черкаси</span>
+                                </button>
+                                <button onclick="selectCity('Суми')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Суми</span>
+                                </button>
+                                <button onclick="selectCity('Житомир')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Житомир</span>
+                                </button>
+                                <button onclick="selectCity('Хмельницький')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Хмельницький</span>
+                                </button>
+                                <button onclick="selectCity('Рівне')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Рівне</span>
+                                </button>
+                                <button onclick="selectCity('Чернівці')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Чернівці</span>
+                                </button>
+                                <button onclick="selectCity('Тернопіль')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Тернопіль</span>
+                                </button>
+                                <button onclick="selectCity('Івано-Франківськ')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Івано-Франківськ</span>
+                                </button>
+                                <button onclick="selectCity('Луцьк')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Луцьк</span>
+                                </button>
+                                <button onclick="selectCity('Ужгород')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Ужгород</span>
+                                </button>
+                                <button onclick="selectCity('Умань')"
+                                    class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary/10 rounded-lg transition-colors flex justify-between items-center">
+                                    <span>Умань</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button
+                    class="hidden lg:flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-chocolate hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+                    Записатися онлайн
+                </button>
+                <div class="w-10 h-10 rounded-full border border-gold-accent/20 bg-cover bg-center"
+                    data-alt="Client profile picture placeholder"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbnblYXC7AfLLqSOF0T1EaeOml9cPcXF1XdrtJ6hS-IbohHDvtdYcJP9tAT8MsdqUzZSP4B-VYdlX2RR3h7kaUexsrc3ybcY-GrxUmLil9sq-Y2wb1ObsgT3LCNPahzarSTAnPmczDziiw4-gjLr2QX3gMdbsKxJUrnYqW0ajVE_dqRxPTOT9pYGck_eJ0RQ2sgtnqD5-_BiBWOd409iiWoElWp4zJsuyDdCqkJ1bLgQjAfuVNIJhwJ8uVOt1Sd0CVvaTIBQX0dcrQ');">
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[600px] w-full flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-r from-chocolate/70 to-transparent z-10"></div>
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-1000"
+                    data-alt="Elegant golden retriever in a luxury minimalist pet spa interior"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGHXlPddXHfoY9iCe4qVAxr6Bj1-pwPARzx2gh4iuBmQpLYq8EBzt8LrVFkZ3SQtvqtCo3YruiYbJWE4fFZEe0VtWehAR4cazHIY5tO5bHCOHfvwTUduVdDEIhsUUUsv2IdxiLUCLEUZk6yYWdg1wjUvYX2n6DOVTz4cMZ-Sy1wrlyPJFDxL_Nq_nsQjUygI1I0Wn4QwFkFH1DS4CiFGKd701WVTfQvSAeom1ePGiVwCmhS1O_ogF2ZurvEnPo_PZ4GyTzOymmStjC');">
+                </div>
+            </div>
+            <div class="relative z-20 max-w-7xl mx-auto px-6 w-full">
+                <div class="max-w-2xl animate-fade-in">
+                    <span
+                        class="inline-block px-4 py-1 rounded-full bg-gold-accent/20 text-white text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">Luxury
+                        Grooming Experience</span>
+                    <h1 class="font-serif text-5xl md:text-7xl text-white leading-tight mb-6">
+                        Блог Shelby: <br /><span class="italic font-normal">Мистецтво догляду</span>
+                    </h1>
+                    <p class="text-white/90 text-lg md:text-xl font-light leading-relaxed mb-10 max-w-lg">
+                        Відкрийте секрети преміального догляду та безмежної турботи про вашого улюбленця в серці Києва.
+                    </p>
+                    <a class="inline-flex items-center gap-3 text-white font-semibold group" href="#featured">
+                        <span class="w-12 h-px bg-primary transition-all group-hover:w-16"></span>
+                        Переглянути статті
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Filter -->
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="flex flex-wrap gap-4 items-center justify-center border-b border-gold-accent/10 pb-8">
+                <button class="px-6 py-2 rounded-full bg-chocolate text-white text-sm font-medium">Усі статті</button>
+                <button
+                    class="px-6 py-2 rounded-full bg-white text-chocolate border border-gold-accent/10 hover:border-gold-accent/40 transition-colors text-sm font-medium">Догляд
+                    за шерстю</button>
+                <button
+                    class="px-6 py-2 rounded-full bg-white text-chocolate border border-gold-accent/10 hover:border-gold-accent/40 transition-colors text-sm font-medium">SPA-ритуали</button>
+                <button
+                    class="px-6 py-2 rounded-full bg-white text-chocolate border border-gold-accent/10 hover:border-gold-accent/40 transition-colors text-sm font-medium">Поради
+                    ветеринара</button>
+                <button
+                    class="px-6 py-2 rounded-full bg-white text-chocolate border border-gold-accent/10 hover:border-gold-accent/40 transition-colors text-sm font-medium">Життя
+                    Shelby</button>
+            </div>
+        </div>
+        <!-- Featured Article -->
+        <section class="max-w-7xl mx-auto px-6 mb-20" id="featured">
+            <div
+                class="relative group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-xl shadow-chocolate/5 flex flex-col lg:flex-row items-stretch">
+                <div class="lg:w-3/5 overflow-hidden">
+                    <div class="w-full h-full min-h-[400px] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                        data-alt="Modern grooming salon with a live video feed tablet screen"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4__56K8UkJFQpUB_PtjTwBqTCl3916SPKcmuKEzho1EC4WAZgXka3Q2LC1cUCw-pY4aazYW0xmV0bMpu8LQkp4VV9KYchQa1Hio6u5Dl_cN3bG6muLFuk6hiWO3ilnGNcx7NoDT3N4WbVry68WrZQ0DbVgkE6ymKroWbWkCAxDU2Kdy2SWQSmoWVTWRBBruHft9Bi_NapEZLDaQbVVMWitZvUQ6xRhwmv7LSrsDdzIE9_zYjXgNO5nBekegEPjCOFjZ1iw-rK62AU');">
+                    </div>
+                </div>
+                <div class="lg:w-2/5 p-10 lg:p-14 flex flex-col justify-center bg-white">
+                    <p class="text-gold-accent text-xs font-bold uppercase tracking-widest mb-4">Життя Shelby • 15
+                        Травня 2026</p>
+                    <h2 class="font-serif text-3xl md:text-4xl text-chocolate mb-6 leading-tight">Чому
+                        онлайн-спостереження — це спокій власника</h2>
+                    <p class="text-chocolate/70 leading-relaxed mb-8">
+                        У Shelby ми віримо у повну прозорість. Дізнайтеся, як ми забезпечуємо ваш комфорт, надаючи
+                        доступ до прямої трансляції грумінгу вашого улюбленця в реальному часі.
+                    </p>
+                    <button
+                        class="inline-flex items-center gap-2 text-chocolate font-bold hover:text-gold-accent transition-colors">
+                        Читати далі <span class="material-symbols-outlined">trending_flat</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- Blog Grid -->
+        <section class="max-w-7xl mx-auto px-6 mb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <article class="group">
+                    <div class="relative aspect-[4/5] rounded-2xl overflow-hidden mb-6 shadow-lg shadow-chocolate/5">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                            data-alt="Cute puppy getting ready for its first grooming session"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGEA9cVwZXodhz8ppwIT1FWu8NnIqvTDvvoUjHyIrlEjS6mXXAChWt4NyHNDcXbuoYuQFmaEOiAofZ0s9SpAdhHj5fpzyXQGwojSHbjjTsqVI66PAjc6sXYaex80YgcpjJQ3_2usHrjrBUfQOF6-HRNWtSxAZAG_POSxnWm6VyAx3X2hXacYDBzRJhZmQTcDeUUPNu62kpMN4cuCFOLRhf2Yev0vGOUqhvW1PoMOjt7XRMjKdxiZPcneU8q4xue837JMQ9WfL3_dSI');">
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-primary text-chocolate px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Поради</span>
+                        </div>
+                    </div>
+                    <p class="text-gold-accent text-[11px] font-bold uppercase tracking-widest mb-2">12 Травня 2026</p>
+                    <h3 class="font-serif text-xl text-chocolate mb-3 group-hover:text-gold-accent transition-colors">Як
+                        підготувати цуценя до першого візиту</h3>
+                    <p class="text-sm text-chocolate/60 line-clamp-2">Перший грумінг закладає фундамент на все життя. Ми
+                        підготували покроковий план для малюка.</p>
+                </article>
+                <!-- Card 2 -->
+                <article class="group">
+                    <div class="relative aspect-[4/5] rounded-2xl overflow-hidden mb-6 shadow-lg shadow-chocolate/5">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                            data-alt="Dog receiving ozone therapy treatment in a spa bath"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrjhYX2Hz3vlTRnMzQZ4V3u-HqtP5zCZNnD_EkmvFKoXUlSiIISe7d_BZl-p-N_uzhv6rSOz6qkz_KSvJ2AioBSdir-axcpubTcswX3RUBijGAxEoBjoLqkAlxoYKCvNv9_wxzD6IvFGRcUKnNyY9uOPV_-XuLniBU5yUIDp3xMdKYLQLZ9_zLgYkZxjzKNFnhdtyfnBItM2FrUd1BLPligYLkbDejx_UohqeaOqx4yCnlJHgKk5ZKTn7_9ubZBOh7SlB6MCSQhrhB');">
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-primary text-chocolate px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">SPA-ритуали</span>
+                        </div>
+                    </div>
+                    <p class="text-gold-accent text-[11px] font-bold uppercase tracking-widest mb-2">08 Травня 2026</p>
+                    <h3 class="font-serif text-xl text-chocolate mb-3 group-hover:text-gold-accent transition-colors">
+                        Секрети озонотерапії для шкіри собак</h3>
+                    <p class="text-sm text-chocolate/60 line-clamp-2">Дізнайтеся, як молекули активного кисню
+                        відновлюють шерсть та борються з дерматологічними проблемами.</p>
+                </article>
+                <!-- Card 3 -->
+                <article class="group">
+                    <div class="relative aspect-[4/5] rounded-2xl overflow-hidden mb-6 shadow-lg shadow-chocolate/5">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                            data-alt="Professional groomer performing a stylish poodle cut"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNoQvSR4twxEM_89oUJnx8ZMesY93jEruanRT72gRrxFZX2X5Ied_qJh7C1T5UgsaOwdNrgjDU_9H_hUO7j6aV-tgqHz-_0-KBxPvkSoSjahMHVLY-SA9ILlyJ6ACsu8tzU05ZJ1kzP0kiAI-br50A6cnwOvpXWJ8lWgQSdsgZLa-6l2r9nVxeazv2ETBGVEbldpSKBpX5AB1v3ajRL2SH1vjBbsPROOQHHhDwRVDriFPg5o2KwyWeCuauUoY4vz1QxSzj20ryDUZG');">
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-primary text-chocolate px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Тренди</span>
+                        </div>
+                    </div>
+                    <p class="text-gold-accent text-[11px] font-bold uppercase tracking-widest mb-2">02 Травня 2026</p>
+                    <h3 class="font-serif text-xl text-chocolate mb-3 group-hover:text-gold-accent transition-colors">
+                        Тренди породного грумінгу 2026</h3>
+                    <p class="text-sm text-chocolate/60 line-clamp-2">Естетика, натуральність та комфорт. Які зачіски
+                        будуть на піку популярності у цьому сезоні.</p>
+                </article>
+            </div>
+        </section>
+        <!-- Newsletter Section -->
+        <section class="bg-chocolate py-24 px-6 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <h2 class="font-serif text-3xl md:text-5xl text-white mb-6">Отримуйте поради від наших експертів</h2>
+                <p class="text-white/60 mb-12 text-lg">Підпишіться на нашу розсилку, щоб отримувати ексклюзивні поради
+                    щодо догляду та новини салону.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                    <input
+                        class="flex-1 bg-white/5 border border-white/20 rounded-full px-8 py-4 text-white focus:outline-none focus:border-primary transition-colors"
+                        placeholder="Ваш e-mail" type="email" />
+                    <button
+                        class="bg-primary text-chocolate font-bold px-10 py-4 rounded-full hover:bg-primary/90 transition-all">Підписатися</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-warm-cream border-t border-gold-accent/10 py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="text-primary">
+                            <span class="material-symbols-outlined text-3xl">pets</span>
+                        </div>
+                        <h2 class="font-serif text-2xl font-bold tracking-tight text-chocolate uppercase">Shelby</h2>
+                    </div>
+                    <p class="text-chocolate/60 text-sm leading-relaxed">
+                        Перший в Україні грумінг-салон з філософією "Home-Away-From-Home" та онлайн-спостереженням.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-chocolate mb-6 uppercase tracking-widest text-xs">Навігація</h4>
+                    <ul class="space-y-4 text-sm text-chocolate/70">
+                        <li><a class="hover:text-gold-accent transition-colors" href="#">Послуги</a></li>
+                        <li><a class="hover:text-gold-accent transition-colors" href="#">Про салон</a></li>
+                        <li><a class="hover:text-gold-accent transition-colors" href="#">Галерея</a></li>
+                        <li><a class="hover:text-gold-accent transition-colors" href="#">Блог</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-chocolate mb-6 uppercase tracking-widest text-xs">Контакти</h4>
+                    <ul class="space-y-4 text-sm text-chocolate/70">
+                        <li class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gold-accent text-sm">location_on</span>
+                            м. Київ, вул. Шовковична, 12
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gold-accent text-sm">call</span>
+                            +380 44 123 45 67
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gold-accent text-sm">schedule</span>
+                            Щодня: 09:00 — 21:00
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-chocolate mb-6 uppercase tracking-widest text-xs">Соціальні мережі</h4>
+                    <div class="flex gap-4">
+                        <a class="w-10 h-10 rounded-full border border-gold-accent/20 flex items-center justify-center text-chocolate hover:bg-primary hover:border-primary transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined text-lg">camera</span>
+                        </a>
+                        <a class="w-10 h-10 rounded-full border border-gold-accent/20 flex items-center justify-center text-chocolate hover:bg-primary hover:border-primary transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined text-lg">social_leaderboard</span>
+                        </a>
+                        <a class="w-10 h-10 rounded-full border border-gold-accent/20 flex items-center justify-center text-chocolate hover:bg-primary hover:border-primary transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined text-lg">video_library</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="pt-10 border-t border-gold-accent/10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-xs text-chocolate/40">© 2026 Shelby Grooming Spa. Усі права захищені.</p>
+                <div class="flex gap-8 text-xs text-chocolate/40 font-medium">
+                    <a class="hover:text-chocolate" href="#">Політика конфіденційності</a>
+                    <a class="hover:text-chocolate" href="#">Публічна оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function selectCity(cityName) {
+            document.getElementById('currentCity').innerText = cityName;
+            localStorage.setItem('selectedShelbyCity', cityName);
+
+            // Redirect logic for Vinnytsia
+            if (cityName === 'Вінниця') {
+                window.location.href = 'vinnytsia/index.html';
+            } else {
+                console.log("Selected city:", cityName);
+            }
+        }
+
+        window.onload = () => {
+            const savedCity = localStorage.getItem('selectedShelbyCity');
+            if (savedCity) {
+                const el = document.getElementById('currentCity');
+                if (el) el.innerText = savedCity;
+            }
+        };
+    </script>
+</body>
+
+</html>
